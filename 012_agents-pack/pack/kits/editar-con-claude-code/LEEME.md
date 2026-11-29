@@ -1,6 +1,6 @@
 # Editar videos con Claude Code
 
-> 🎥 Viene del video **Cómo edito mis videos con Claude Code** *(próximamente)*.
+> 🎥 Viene del video **[Cómo edito mis videos con Claude Code](https://www.youtube.com/watch?v=fTer-i0qa50&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)** (fecha de publicación: 7 de diciembre de 2026).
 > Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
 
 Una buena edición tiene muchas capas, y pedirle todas juntas a Claude Code no funciona. Este kit

@@ -27,7 +27,7 @@ version: "1.6.0"
 published: true
 coverImage: "/images/resources/012_agents-pack/thumb.png"
 order: 12
-lastUpdated: "2026-11-16"
+lastUpdated: "2026-11-29"
 author: "AIPaths Academy"
 downloadSize: "24 MB"
 estimatedSetupTime: "5 minutos"
@@ -91,8 +91,8 @@ El pack es uno solo y lo dejo en muchos videos. Algunos enseñan algo concreto q
 | [Un 2do Cerebro, pero para mis agentes](https://www.youtube.com/watch?v=AH-V_uF_EJo&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB) | `kits/segundo-cerebro/` | Los 4 archivos del agente, el journal, el índice y el backup |
 | [Claude ya puede hacer un video entero](https://www.youtube.com/watch?v=MNeqNsd5Os8&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB) | `kits/produccion-video/` | El paso a paso de cada etapa, la skill `editor-de-video`, los componentes y los prompts de publicación |
 | Curso de agentes de IA desde cero | `kits/curso-agentes/` | La plantilla del asistente personal, sus skills y los pasos para conectar Google y un tablero |
-| Cómo diseñar en Figma con Claude Code *(próximamente)* | `kits/figma-claude-code/` | Los 3 prompts: descubrir tu marca, conectar Claude Code a Figma gratis y armar el manual en Figma |
-| Cómo edito mis videos con Claude Code *(próximamente)* | `kits/editar-con-claude-code/` | Los 8 prompts de las cuatro capas, 30 efectos de sonido medidos, música sin copyright y la skill `editor-de-video` de base |
+| [Cómo diseñar en Figma con Claude Code](https://www.youtube.com/watch?v=e74cd5yxcKU&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB) | `kits/figma-claude-code/` | Los 3 prompts: descubrir tu marca, conectar Claude Code a Figma gratis y armar el manual en Figma |
+| [Cómo edito mis videos con Claude Code](https://www.youtube.com/watch?v=fTer-i0qa50&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB) (fecha de publicación: 7 de diciembre de 2026) | `kits/editar-con-claude-code/` | Los 8 prompts de las cuatro capas, 30 efectos de sonido medidos, música sin copyright y la skill `editor-de-video` de base |
 | [Claude Fable 5.2 armó esto en 26 minutos](https://www.youtube.com/watch?v=te5jGNPVAQc&list=PLItELtCfBA39ig81F5j9wcMqclkhfdKaL) | `kits/fable-5-2/` | Los prompts del tocadiscos y la grúa, la plantilla para tu producto y las 6 demos 3D para correr |
 | Claude + Blender *(próximamente)* | `skills/claude-blender/` | La skill para manejar Blender desde Claude |
 
