@@ -1,6 +1,6 @@
 # Diseñar en Figma con Claude Code
 
-> 🎥 Viene del video **Cómo diseñar en Figma con Claude Code** *(próximamente)*.
+> 🎥 Viene del video **[Cómo diseñar en Figma con Claude Code](https://www.youtube.com/watch?v=e74cd5yxcKU&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)**.
 > Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
 
 Tres prompts para que Claude Code diseñe en tu Figma con tu marca, aunque no sepas de diseño:
