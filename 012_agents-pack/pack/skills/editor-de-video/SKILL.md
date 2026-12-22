@@ -88,9 +88,14 @@ grabar, `references/grabar-para-editar.md`.
 - Corregir la misma cosa por tercera vez a mano: es un chequeo que falta.
 - Dar por bueno un render porque terminó: mirá 10–18 cuadros clave y medí el loudness.
 
-## Si tenés el pack completo
+## Los kits de los videos
 
-`../../kits/produccion-video/` trae el paso a paso y componentes listos (transición con
-desenfoque y whoosh, título de capítulo, tarjeta que carga valores, descripción con
-capítulos). `../../kits/editar-con-claude-code/` trae los prompts de cada capa, 30 efectos de
-sonido medidos y música sin copyright. La skill funciona igual sin los kits.
+Hay dos kits que acompañan a esta skill. Cada uno se baja desde la página de su video:
+
+- <https://www.aipaths.academy/es/videos/MNeqNsd5Os8?ref=lm-agents-pack-skill-editor-de-video>:
+  el paso a paso y componentes listos (transición con desenfoque y whoosh, título de
+  capítulo, tarjeta que carga valores, descripción con capítulos).
+- <https://www.aipaths.academy/es/videos/fTer-i0qa50?ref=lm-agents-pack-skill-editor-de-video>:
+  los prompts de cada capa, 30 efectos de sonido medidos y música sin copyright.
+
+La skill funciona igual sin los kits.

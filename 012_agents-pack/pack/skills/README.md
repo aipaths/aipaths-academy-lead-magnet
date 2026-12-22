@@ -36,11 +36,13 @@ Symlink mejor que copia: editás una vez y todos los harnesses ven el mismo arch
 `prompt-builder` usa la carpeta `prompts/` de este pack como librería.
 
 `motion-director` dirige; el motor (HyperFrames u otro de código a video) hace el render
-con sus propias skills. El paso a paso completo y un proyecto de ejemplo están en
-`kits/motion-graphics/`.
+con sus propias skills. El paso a paso completo y un proyecto de ejemplo están en el kit de
+motion graphics, que se baja desde la página de su video:
+<https://www.aipaths.academy/es/videos/i1Dd23eaMGs?ref=lm-agents-pack-skills-readme>.
 
-`editor-de-video` tiene su kit en `kits/editar-con-claude-code/`: los prompts de cada capa,
-30 efectos de sonido medidos y música sin copyright.
+`editor-de-video` tiene su kit, con los prompts de cada capa, 30 efectos de sonido medidos y
+música sin copyright. Se baja desde la página de su video:
+<https://www.aipaths.academy/es/videos/fTer-i0qa50?ref=lm-agents-pack-skills-readme>.
 
 `claude-blender` necesita Blender abierto con el MCP `mcp-for-blender` conectado; la
 instalación y sus trampas en macOS están en `claude-blender/references/setup.md`.
