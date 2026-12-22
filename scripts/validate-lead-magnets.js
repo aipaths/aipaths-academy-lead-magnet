@@ -8,6 +8,7 @@
  * - MDX syntax issues (curly braces, angle brackets)
  * - Frontmatter completeness
  * - File naming conventions
+ * - Video resources (kits): videoId, landing and include
  *
  * Usage:
  *   node scripts/validate-lead-magnets.js                    # Validate all
@@ -98,7 +99,10 @@ function validateFile(filePath) {
 
     // Run all validations
     validateHTMLComments(content, result);
+    result.frontmatter = frontmatter;
     validateFrontmatter(frontmatter, result);
+    validateVideoFields(frontmatter, result);
+    validateInclude(filePath, frontmatter, result);
     validateLocale(filePath, frontmatter, result);
     validateMDXSyntax(bodyContent, result);
     validateCodeBlocks(bodyContent, result);
@@ -110,51 +114,67 @@ function validateFile(filePath) {
   return result;
 }
 
+function unquote(value) {
+  return value.replace(/^["']|["']$/g, '');
+}
+
+// "key: value" -> { key, value }. Anything else -> null.
+function splitPair(text) {
+  const match = text.match(/^([A-Za-z_][\w-]*):(?:\s+(.*))?$/);
+  if (!match) return null;
+  return { key: match[1], value: unquote((match[2] || '').trim()) };
+}
+
+// Minimal YAML reader: top-level "key: value", inline arrays, and lists whose
+// items are strings (tags) or one-level maps (files, include).
 function parseFrontmatter(content) {
   const match = content.match(/^---\n([\s\S]*?)\n---/);
   if (!match) return null;
 
-  const frontmatterText = match[1];
   const frontmatter = {};
-  const lines = frontmatterText.split('\n');
-
-  let currentKey = null;
   let currentArray = null;
+  let currentItem = null;
 
-  lines.forEach(line => {
-    // Array item
-    if (line.trim().startsWith('-') && currentArray !== null) {
-      const item = line.trim().substring(1).trim().replace(/^["']|["']$/g, '');
-      currentArray.push(item);
+  match[1].split('\n').forEach(line => {
+    const trimmed = line.trim();
+    if (trimmed === '' || trimmed.startsWith('#')) return;
+
+    const indented = /^\s/.test(line);
+
+    // Inside the list opened by the last top-level key
+    if (currentArray !== null && (indented || trimmed.startsWith('-'))) {
+      if (trimmed.startsWith('-')) {
+        const item = trimmed.substring(1).trim();
+        const pair = splitPair(item);
+        currentItem = pair ? { [pair.key]: pair.value } : null;
+        currentArray.push(currentItem || unquote(item));
+      } else if (currentItem) {
+        const pair = splitPair(trimmed);
+        if (pair) currentItem[pair.key] = pair.value;
+      }
       return;
     }
 
-    // Key: value line
-    const colonIndex = line.indexOf(':');
-    if (colonIndex > 0) {
-      const key = line.substring(0, colonIndex).trim();
-      let value = line.substring(colonIndex + 1).trim();
-      value = value.replace(/^["']|["']$/g, '');
+    // A nested line outside a list never overrides a top-level key
+    if (indented) return;
 
+    const colonIndex = line.indexOf(':');
+    if (colonIndex <= 0) return;
+
+    const key = line.substring(0, colonIndex).trim();
+    const value = unquote(line.substring(colonIndex + 1).trim());
+    currentArray = null;
+    currentItem = null;
+
+    if (value.startsWith('[') && value.endsWith(']')) {
       // Inline array
-      if (value.startsWith('[') && value.endsWith(']')) {
-        value = value.slice(1, -1).split(',').map(v => v.trim().replace(/^["']|["']$/g, ''));
-        frontmatter[key] = value;
-        currentKey = null;
-        currentArray = null;
-      }
-      // Multi-line array start
-      else if (value === '') {
-        currentKey = key;
-        currentArray = [];
-        frontmatter[key] = currentArray;
-      }
-      // Regular value
-      else {
-        frontmatter[key] = value;
-        currentKey = null;
-        currentArray = null;
-      }
+      frontmatter[key] = value.slice(1, -1).split(',').map(v => unquote(v.trim()));
+    } else if (value === '') {
+      // Multi-line list start
+      currentArray = [];
+      frontmatter[key] = currentArray;
+    } else {
+      frontmatter[key] = value;
     }
   });
 
@@ -267,6 +287,117 @@ function validateFrontmatter(frontmatter, result) {
       );
     }
   }
+}
+
+const YOUTUBE_ID = /^[A-Za-z0-9_-]{11}$/;
+const LANDINGS = ['resource', 'video'];
+
+// A resource can belong to a video (videoId) and live on its page (landing: video)
+function validateVideoFields(frontmatter, result) {
+  if (!frontmatter) return;
+  const { videoId, landing } = frontmatter;
+
+  if (videoId !== undefined && (typeof videoId !== 'string' || !YOUTUBE_ID.test(videoId))) {
+    result.addError(
+      `Invalid videoId: "${videoId}". Must be the 11-character YouTube id (letters, digits, "_" or "-").`
+    );
+  }
+
+  if (landing !== undefined && !LANDINGS.includes(landing)) {
+    result.addError(`Invalid landing: "${landing}". Must be: resource or video.`);
+  }
+
+  if (landing === 'video' && (videoId === undefined || videoId.length === 0)) {
+    result.addError('landing: "video" requires a videoId: the download lives on that video\'s page.');
+  }
+}
+
+function isInside(parent, child) {
+  const relative = path.relative(parent, child);
+  return relative !== '' && relative.split(path.sep)[0] !== '..' && !path.isAbsolute(relative);
+}
+
+// include: folders of another resource that are added to this resource's ZIP
+function validateInclude(filePath, frontmatter, result) {
+  if (!frontmatter || frontmatter.include === undefined) return;
+  const include = frontmatter.include;
+
+  if (!Array.isArray(include) || include.length === 0) {
+    result.addError('include must be a list of { from, to } entries.');
+    return;
+  }
+
+  const resourceDir = path.dirname(path.resolve(filePath));
+  const repoRoot = path.dirname(resourceDir);
+
+  include.forEach((entry, index) => {
+    const label = `include[${index}]`;
+    if (!entry || typeof entry !== 'object' || !entry.from || !entry.to) {
+      result.addError(`${label} needs both "from" and "to".`);
+      return;
+    }
+    validateIncludeFrom(entry.from, repoRoot, resourceDir, label, result);
+    validateIncludeTo(entry.to, resourceDir, label, result);
+  });
+}
+
+// from: an existing folder, relative to the repo root, that stays inside the repo
+function validateIncludeFrom(from, repoRoot, resourceDir, label, result) {
+  const target = path.resolve(repoRoot, from);
+
+  if (path.isAbsolute(from) || !isInside(repoRoot, target)) {
+    result.addError(`${label}.from must be a path inside the repo, relative to its root: "${from}"`);
+    return;
+  }
+
+  if (!fs.existsSync(target) || !fs.statSync(target).isDirectory()) {
+    result.addError(`${label}.from is not an existing folder: "${from}"`);
+    return;
+  }
+
+  if (!isInside(fs.realpathSync(repoRoot), fs.realpathSync(target))) {
+    result.addError(`${label}.from resolves outside the repo: "${from}"`);
+    return;
+  }
+
+  if (target === resourceDir || isInside(resourceDir, target)) {
+    result.addWarning(`${label}.from is inside this same resource, so it is already in the ZIP: "${from}"`);
+  }
+}
+
+// to: where the folder lands in the ZIP, relative to its root and without ".."
+function validateIncludeTo(to, resourceDir, label, result) {
+  const segments = to.split('/').filter(segment => segment !== '' && segment !== '.');
+  const escapes = path.isAbsolute(to) || /^[A-Za-z]:/.test(to) || to.includes('\\') || segments.includes('..');
+
+  if (escapes || segments.length === 0) {
+    result.addError(`${label}.to must be a relative path inside the ZIP, without "..": "${to}"`);
+    return;
+  }
+
+  if (fs.existsSync(path.join(resourceDir, ...segments))) {
+    result.addError(`${label}.to already exists in this resource, the included folder would collide with it: "${to}"`);
+  }
+}
+
+// Two resources cannot both live on the page of the same video
+function validateUniqueVideoLanding(results) {
+  const owners = new Map();
+
+  results.forEach(result => {
+    const frontmatter = result.frontmatter;
+    if (!frontmatter || frontmatter.landing !== 'video' || !frontmatter.videoId) return;
+
+    const key = `${frontmatter.locale || ''}:${frontmatter.videoId}`;
+    const first = owners.get(key);
+    if (first) {
+      result.addError(
+        `Another resource already lives on the page of video "${frontmatter.videoId}": ${path.relative(process.cwd(), first)}`
+      );
+    } else {
+      owners.set(key, result.filePath);
+    }
+  });
 }
 
 function validateLocale(filePath, frontmatter, result) {
@@ -409,6 +540,7 @@ function main() {
   console.log(`Validating ${files.length} file${files.length > 1 ? 's' : ''}...\n`);
 
   const results = files.map(validateFile);
+  validateUniqueVideoLanding(results);
 
   // Print results
   results.forEach(result => result.print());
