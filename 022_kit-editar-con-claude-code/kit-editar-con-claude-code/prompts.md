@@ -160,7 +160,7 @@ y decide si te lo pasa o si lo devuelve para arreglar.
 **Qué tenés que tener antes:** la skill `editor-de-video` instalada (ver `LEEME.md`).
 
 El texto de este prompt no se duplica acá: está completo en
-`../../skills/editor-de-video/references/revisor-sin-contexto.md`, junto con qué material
+`skills/editor-de-video/references/revisor-sin-contexto.md`, junto con qué material
 recibe (hojas de cuadros con su segundo, las palabras con tiempo, las reglas y el audio
 medido) y cómo usarlo. Lo importante: un agente nuevo, sin memoria, por cada bloque y por
 cada ronda.

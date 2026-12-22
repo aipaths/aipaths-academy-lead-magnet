@@ -1,7 +1,7 @@
 # Un 2do cerebro para tus agentes
 
 > 🎥 Viene del video **[Un 2do Cerebro, pero para mis agentes](https://www.youtube.com/watch?v=AH-V_uF_EJo&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-segundo-cerebro-leeme).
 
 La estructura de carpetas del video, vacía y lista para llenar. Todo lo que tu agente
 aprende, decide y necesita saber vive en archivos de texto tuyos, no en la memoria de
@@ -11,7 +11,7 @@ viene con vos, con toda su memoria.
 ## Qué hay acá
 
 ```
-segundo-cerebro/
+kit-segundo-cerebro/
 ├── agente/               el "libro de instrucciones" de un agente
 │   ├── AGENTS.md         qué hace y cómo trabaja (el archivo principal)
 │   ├── SOUL.md           quién es: identidad y tono
@@ -67,8 +67,9 @@ versión anterior. Si se te rompe la compu, bajás el repo y el agente sigue don
 
    Hacelo privado: ahí va a estar todo lo que el agente sabe de vos y de tu negocio.
 
-## ¿Y `agentes/_template/`?
+## ¿Y el `_template` del Agents Pack?
 
-Es la versión completa del mismo molde, con `IDENTITY.md`, `TOOLS.md` y `HEARTBEAT.md`
-para agentes que corren solos o trabajan de una cola. Si recién arrancás, empezá por este
-kit; cuando necesites más, sumá esos archivos.
+`agentes/_template/`, en el [Agents Pack](https://www.aipaths.academy/es/resources/012_agents-pack?ref=lm-kit-segundo-cerebro-leeme),
+es la versión completa del mismo molde, con `IDENTITY.md`, `TOOLS.md` y `HEARTBEAT.md` para
+agentes que corren solos o trabajan de una cola. Si recién arrancás, empezá por este kit;
+cuando necesites más, sumá esos archivos.

@@ -1,7 +1,7 @@
 # Editar videos con Claude Code
 
 > 🎥 Viene del video **[Cómo edito mis videos con Claude Code](https://www.youtube.com/watch?v=fTer-i0qa50&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)** (fecha de publicación: 7 de diciembre de 2026).
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-editar-con-claude-code-leeme).
 
 Una buena edición tiene muchas capas, y pedirle todas juntas a Claude Code no funciona. Este kit
 es lo que prometo al final del video: **los prompts de cada capa, 30 efectos de sonido medidos,
@@ -15,7 +15,7 @@ de a una.
 | `prompts.md` | Los 8 prompts del video, en orden, cada uno con cuándo usarlo y qué tener antes |
 | `efectos-de-sonido/` | Los 30 efectos (10 pops, 10 whooshes, 10 risers) en WAV, con la tabla de mediciones y el código que los generó |
 | `musica/` | 3 pistas lo-fi de 80 s, sin voz, parejas de volumen, y cómo generar las tuyas |
-| `../../skills/editor-de-video/` | La skill de base: las cuatro capas, el catálogo de recursos, el revisor sin contexto y el registro de correcciones |
+| `skills/editor-de-video/` | La skill de base: las cuatro capas, el catálogo de recursos, el revisor sin contexto y el registro de correcciones |
 
 Todo el kit pesa unos 14 MB, casi todo audio.
 
@@ -31,11 +31,11 @@ No necesitás un editor de video.
 
 ## Instalar la skill
 
-La skill es una carpeta de este pack. Desde esta carpeta, la dejás donde Claude Code busca skills:
+La skill viene en este kit, en `skills/editor-de-video/`. Desde esta carpeta, la dejás donde Claude Code busca skills:
 
 ```bash
 mkdir -p ~/.claude/skills
-ln -s "$(cd ../../skills/editor-de-video && pwd)" ~/.claude/skills/editor-de-video
+ln -s "$(cd skills/editor-de-video && pwd)" ~/.claude/skills/editor-de-video
 ```
 
 Con otro harness, la carpeta de skills es la que declare tu config (por ejemplo
@@ -67,5 +67,5 @@ corrección se repite, no la repitas: anotala (prompt 7).
 
 - **Efectos de sonido y música:** CC0, dominio público. Sin atribución, para videos comerciales
   o no. Los detalles están en el `LEEME.md` de cada carpeta.
-- **Prompts, skill y código del generador:** MIT, como el resto del pack (ver `../../LICENSE`).
+- **Prompts, skill y código del generador:** MIT, la misma licencia del [Agents Pack](https://www.aipaths.academy/es/resources/012_agents-pack?ref=lm-kit-editar-con-claude-code-leeme).
 - La música es generada con ACE-Step 1.5 (licencia MIT).

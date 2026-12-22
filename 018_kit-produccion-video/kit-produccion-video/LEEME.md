@@ -1,7 +1,7 @@
 # Producción de video con agentes
 
 > 🎥 Viene del video **[Claude ya puede hacer un video entero](https://www.youtube.com/watch?v=MNeqNsd5Os8&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-produccion-video-leeme).
 
 Un video de 10 minutos me llevaba unas 11 horas, de la idea al análisis. Con agentes
 bajó a unas 2 horas y 20. Este kit es el paso a paso de cada etapa: qué le das al agente,
@@ -14,7 +14,7 @@ qué te devuelve y qué sigue siendo tuyo.
 | `LEEME.md` | este paso a paso, etapa por etapa |
 | `prompts/capitulos-y-descripcion.md` | capítulos, descripción y tags a partir del transcript |
 | `componentes/` | piezas de edición listas: título de capítulo, tarjeta que carga valores, descripción de YouTube con capítulos y la transición con desenfoque, cada una con su sonido |
-| `../../skills/editor-de-video/` | la skill que edita por capas (corte y cámara, lo que tapa la cámara, texto, sonido), con catálogo de recursos, revisor sin contexto y registro de correcciones |
+| `skills/editor-de-video/` | la skill que edita por capas (corte y cámara, lo que tapa la cámara, texto, sonido), con catálogo de recursos, revisor sin contexto y registro de correcciones |
 
 ## Lo que necesitás
 
