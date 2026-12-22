@@ -10,6 +10,9 @@
  * - File naming conventions
  * - Video resources (kits): videoId, landing and include
  *
+ * Only the landing page of each resource is validated (<slug>/<slug>.<locale>.md).
+ * Any other markdown in the folder is payload: it goes in the ZIP as is.
+ *
  * Usage:
  *   node scripts/validate-lead-magnets.js                    # Validate all
  *   node scripts/validate-lead-magnets.js path/to/file.md    # Single file
@@ -489,6 +492,14 @@ function validateCodeBlocks(content, result) {
   });
 }
 
+function isLandingPage(file, slug) {
+  const extension = file.match(/\.(md|mdx)$/);
+  if (!extension) return false;
+
+  const base = file.slice(0, -extension[0].length);
+  return base === slug || (base.startsWith(`${slug}.`) && !base.slice(slug.length + 1).includes('.'));
+}
+
 function getFilesToValidate(args) {
   // Single file specified
   if (args.length > 0 && !args[0].startsWith('--')) {
@@ -509,10 +520,11 @@ function getFilesToValidate(args) {
 
     const folderPath = path.join(rootDir, entry.name);
 
-    // Look for .md and .mdx files in this folder
+    // Only the landing page: <slug>.<locale>.md(x), or <slug>.md(x).
+    // Every other markdown file in the folder is payload and goes in the ZIP.
     try {
       fs.readdirSync(folderPath).forEach(file => {
-        if (file.match(/\.(md|mdx)$/) && !file.match(/README/i)) {
+        if (isLandingPage(file, entry.name)) {
           files.push(path.join(folderPath, file));
         }
       });
