@@ -23,6 +23,7 @@ tags:
 difficulty: "intermediate"
 version: "1.0.0"
 published: true
+videoId: "ANsWFx_yvfs"
 coverImage: "/images/resources/013_agente-whatsapp-ia/thumb.png"
 order: 13
 lastUpdated: "2026-08-22"
