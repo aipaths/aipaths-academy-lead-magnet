@@ -28,7 +28,7 @@ landing: "video"
 order: 22
 lastUpdated: "2026-12-22"
 author: "AIPaths Academy"
-downloadSize: "15 MB"
+downloadSize: "13.5 MB"
 estimatedSetupTime: "10 minutos"
 
 # Prerequisites
