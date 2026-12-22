@@ -1,7 +1,7 @@
 # Diseñar en Figma con Claude Code
 
 > 🎥 Viene del video **[Cómo diseñar en Figma con Claude Code](https://www.youtube.com/watch?v=e74cd5yxcKU&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-figma-claude-code-leeme).
 
 Tres prompts para que Claude Code diseñe en tu Figma con tu marca, aunque no sepas de diseño:
 primero descubrís tu marca reaccionando a opciones, después conectás Claude Code a Figma gratis y

@@ -1,7 +1,7 @@
 # Motion graphics con código
 
 > 🎥 Viene del video **[Motion Graphics con Opus 5.5 que no parecen IA](https://www.youtube.com/watch?v=i1Dd23eaMGs&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-motion-graphics-leeme).
 
 El kit del video: la skill que dirige, el paso a paso, y el proyecto real de la intro
 que viste, para que lo abras, lo rompas y lo hagas tuyo.
@@ -19,7 +19,7 @@ editable: colores, tiempos, textos.
 | `plantillas/BRIEF.md` | el brief que llenás antes de pedir nada |
 | `plantillas/STORYBOARD.md` | la lista de escenas con tiempos |
 | `ejemplo-intro-aipaths/` | el proyecto completo de la intro de 20 s del video |
-| `../../skills/motion-director/` | la skill que dirige todo el proceso |
+| `skills/motion-director/` | la skill que dirige todo el proceso |
 
 ## Lo que necesitás
 
@@ -37,7 +37,7 @@ video. Sus skills le enseñan a tu agente la sintaxis, el render y los chequeos.
 npx skills add heygen-com/hyperframes --all
 ```
 
-`motion-director` es la dirección: qué hacer y en qué orden. Desde la raíz del pack:
+`motion-director` es la dirección: qué hacer y en qué orden. Desde esta carpeta:
 
 ```bash
 ln -s "$PWD/skills/motion-director" ~/.claude/skills/motion-director
@@ -48,7 +48,7 @@ ln -s "$PWD/skills/motion-director" ~/.claude/skills/motion-director
 Antes de armar el tuyo, mirá uno que funciona:
 
 ```bash
-cd kits/motion-graphics/ejemplo-intro-aipaths
+cd ejemplo-intro-aipaths
 npm run setup     # genera la música con código y trae los efectos de sonido
 npm run dev       # preview en el navegador
 npm run render    # el mp4 queda en renders/
@@ -63,11 +63,11 @@ de escena cae en un beat.
 ```bash
 npx hyperframes init mi-intro
 cd mi-intro
-cat ../kits/motion-graphics/CLAUDE.md >> CLAUDE.md
-cp ../kits/motion-graphics/plantillas/*.md .
+cat ../CLAUDE.md >> CLAUDE.md
+cp ../plantillas/*.md .
 ```
 
-Ajustá las rutas a donde tengas el pack. Después llenás `BRIEF.md` y le pedís a tu agente
+Ajustá las rutas a donde tengas el kit. Después llenás `BRIEF.md` y le pedís a tu agente
 "armá el motion". El orden que sigue (y que vos tenés que exigir):
 
 1. **Brief corto.** 15–30 segundos la primera vez, no el video entero.
@@ -96,5 +96,5 @@ otra voz: `python3 scripts/generar-voz.py <voz>` con tu `OPENAI_API_KEY`.
 
 ## Licencia
 
-MIT, como el resto del material original del pack. La marca AIPaths del ejemplo (nombre,
+MIT, la misma licencia del [Agents Pack](https://www.aipaths.academy/es/resources/012_agents-pack?ref=lm-kit-motion-graphics-leeme). La marca AIPaths del ejemplo (nombre,
 wordmark, paleta) es nuestra: usala para aprender, no la publiques como tuya.

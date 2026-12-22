@@ -94,6 +94,54 @@ deliberate: links already out in YouTube descriptions, emails and the funnel
 must not start 404ing. To actually retire a resource, the link has to be
 retired too.
 
+## Recurso de un video (kit)
+
+Cuando un recurso es lo que deja un video, su descarga vive en la página de ese video
+(`https://www.aipaths.academy/es/videos/<videoId>`) y no en una ficha propia. Se arma igual
+que cualquier otro recurso, con tres campos opcionales en el frontmatter:
+
+| Campo | Qué hace |
+|---|---|
+| `videoId` | El id de YouTube del video (11 caracteres). La página del video muestra la descarga al lado del reproductor |
+| `landing` | `video`: la descarga vive en la página del video y `/resources/<slug>` redirige ahí. `resource`, o sin el campo: la ficha de siempre. `landing: video` exige `videoId` |
+| `include` | Lista de `{ from, to }`: carpetas de otro recurso que se suman al ZIP al descargar. `from` es relativo a la raíz de este repo y `to`, a la raíz del ZIP |
+
+```yaml
+videoId: "i1Dd23eaMGs"
+landing: "video"
+include:
+  - from: 012_agents-pack/pack/skills/motion-director
+    to: kit-motion-graphics/skills/motion-director
+```
+
+La carpeta lleva la ficha y una sola carpeta de payload, `kit-<nombre>/`, para que el ZIP
+se descomprima en una carpeta prolija:
+
+```
+015_kit-motion-graphics/
+├── 015_kit-motion-graphics.es.md   # La ficha (no va en el ZIP)
+└── kit-motion-graphics/            # Lo que se descarga
+    ├── LEEME.md                    # Arranca con el link de vuelta al video
+    ├── plantillas/
+    └── skills/motion-director/     # No está en el repo: entra por include
+```
+
+- **El `LEEME.md` arranca con el link al video** (la línea «Viene del video [título](url)»):
+  quien abre el ZIP semanas después tiene que poder volver.
+- **Sin `coverImage`**: la web usa la miniatura del video.
+- **Lo que también queda en otro recurso no se copia: se suma con `include`.** Es el caso de
+  las skills del Agents Pack. `017_kit-claude-blender` es el extremo: su payload es sólo un
+  `LEEME.md`, y la skill `claude-blender` entra desde `012_agents-pack/pack/skills/`.
+- **Las rutas del LEEME son relativas a la carpeta del kit** (`skills/<nombre>/`), nunca a
+  otro recurso. Lo que quedó en otro recurso se nombra y se linkea a su página, con un `ref`
+  que empiece con `lm-` (por ejemplo `?ref=lm-kit-motion-graphics-leeme`).
+- **Dos recursos no pueden vivir en la página del mismo video**: un solo `landing: video`
+  por `videoId`.
+
+`node scripts/validate-lead-magnets.js` valida los tres campos: el formato de `videoId`, el
+valor de `landing`, que cada `include.from` exista adentro del repo y que `include.to` sea
+una ruta relativa sin `..` que no pise nada del recurso.
+
 ## Creating New Lead Magnets
 
 1. Create a new folder with naming convention `XXX_kebab-case/`

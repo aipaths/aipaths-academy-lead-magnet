@@ -23,6 +23,7 @@ tags:
 difficulty: "beginner"
 version: "1.0.0"
 published: true
+videoId: "7nQwx3v9pvQ"
 coverImage: "/images/resources/014_agentes-finanzas/thumb.png"
 order: 14
 lastUpdated: "2026-10-08"

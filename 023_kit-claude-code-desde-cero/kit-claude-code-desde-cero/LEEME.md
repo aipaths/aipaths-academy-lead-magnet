@@ -1,7 +1,7 @@
 # Curso de Claude Code desde cero: la guía
 
 > Viene del video **[Curso de Claude Code desde cero 2027 (sin saber programar)](https://www.youtube.com/watch?v=O-PwfY1qSQ0&list=PLItELtCfBA39BbCy0gS8eO2OGn5xEO_cB)** (fecha de publicación: 10 de diciembre de 2026).
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-claude-code-desde-cero-leeme).
 
 Lo que prometo en el video: dónde bajar la app, los conceptos más importantes, todos los prompts y los archivos del agente investigador. El paso a paso de la cuenta de GitHub está aparte, en `PASO-A-PASO-GITHUB.md`.
 
@@ -252,4 +252,4 @@ El borrador de Gmail, la tarea de Linear y el repositorio de GitHub del video: e
 
 ## Licencia
 
-MIT, como el resto del material original del pack.
+MIT, la misma licencia del [Agents Pack](https://www.aipaths.academy/es/resources/012_agents-pack?ref=lm-kit-claude-code-desde-cero-leeme).

@@ -1,7 +1,7 @@
 # Curso de agentes de IA desde cero: tu asistente personal
 
 > 🎥 Viene del video **[Curso de agentes de IA desde cero](https://www.youtube.com/watch?v=QFufRiy2VJA&list=PLItELtCfBA39ig81F5j9wcMqclkhfdKaL)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-curso-agentes-leeme).
 
 La carpeta del asistente personal del video, vacía y lista para llenar. Funciona con Claude
 Code, Codex y Gemini, y las instrucciones están en un solo lugar.
@@ -52,4 +52,4 @@ vos, con tu cuenta.
 
 ## Licencia
 
-MIT, como el resto del material original del pack.
+MIT, la misma licencia del [Agents Pack](https://www.aipaths.academy/es/resources/012_agents-pack?ref=lm-kit-curso-agentes-leeme).

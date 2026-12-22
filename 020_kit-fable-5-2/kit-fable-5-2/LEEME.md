@@ -1,7 +1,7 @@
 # Claude Fable 5.2: demos 3D hechas sólo con código
 
 > Viene del video **[Claude Fable 5.2 armó esto en 26 minutos](https://www.youtube.com/watch?v=te5jGNPVAQc&list=PLItELtCfBA39ig81F5j9wcMqclkhfdKaL)**.
-> Más videos con su parte del pack: `../../README.md` → "¿Venís de un video?".
+> Los kits de los otros videos se bajan desde la página de cada video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarga=1&ref=lm-kit-fable-5-2-leeme).
 
 Los prompts tal cual se los pasé a Claude Fable 5.2 en el video, con el resultado de cada uno.
 Y las 6 demos que salieron: el mismo prompt en Fable 5.2, Opus 5.5 y Sonnet 5.5.
@@ -24,7 +24,7 @@ El costo es lo que habría salido pagando la API por tokens. Con una suscripció
 
 ### Cómo correr una
 
-Las texturas y el cielo no vienen en el pack (pesan unos 68 MB): cada demo trae un script que los baja
+Las texturas y el cielo no vienen en el kit (pesan unos 68 MB): cada demo trae un script que los baja
 de Poly Haven con los nombres exactos que usa el código. Lo corrés una vez:
 
 ```bash

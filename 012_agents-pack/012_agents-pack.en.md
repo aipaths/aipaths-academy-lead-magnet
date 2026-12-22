@@ -20,13 +20,13 @@ tags:
 
 # Metadata
 difficulty: "intermediate"
-version: "1.0.0"
+version: "2.0.0"
 published: true
 coverImage: "/images/resources/012_agents-pack/thumb.png"
 order: 12
-lastUpdated: "2026-08-09"
+lastUpdated: "2026-12-22"
 author: "AIPaths Academy"
-downloadSize: "200 KB"
+downloadSize: "248 KB"
 estimatedSetupTime: "5 minutes"
 
 # Prerequisites
@@ -48,6 +48,8 @@ files:
   - path: pack/README.md
     description: Install guide and walkthrough of the pack
 ---
+
+**The video kits are not inside the pack.** Each one is downloaded from its video's page: [see the videos with a download](https://www.aipaths.academy/es/videos?descarga=1&ref=resource-agents-pack-kits).
 
 ## What's Included
 

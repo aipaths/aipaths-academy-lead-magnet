@@ -1,4 +1,4 @@
-# Regenera la voz en off con OpenAI TTS (opcional: el pack ya trae las 4 tomas).
+# Regenera la voz en off con OpenAI TTS (opcional: el kit ya trae las 4 tomas).
 # Necesita OPENAI_API_KEY en el entorno. Cuesta centavos; es lo único pago del ejemplo.
 # Uso: python3 scripts/generar-voz.py marin   -> escribe assets/vo/openai/vo-1..4.wav
 import json, os, sys, urllib.request

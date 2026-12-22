@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Copia los efectos de sonido que usa la intro desde la librería de la skill media-use
-# (viene con las skills de HyperFrames). No van en el pack porque su licencia (Pixabay)
+# (viene con las skills de HyperFrames). No van en el kit porque su licencia (Pixabay)
 # no permite redistribuir los archivos sueltos.
 # Uso: bash scripts/traer-sfx.sh
 set -euo pipefail
