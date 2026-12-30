@@ -10,7 +10,7 @@ video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarg
 
 ```
 agentes/     8 especialistas + un pipeline de 3 + el template para armar el tuyo
-skills/      12 skills + una cola de tareas lista para montar
+skills/      22 skills (12 para programar, 10 de uso diario) + una cola de tareas lista para montar
 prompts/     114 prompts por dominio + el método para escribir los tuyos
 ```
 
@@ -65,9 +65,11 @@ idea → @planner → Todo → @dev → In Review → @reviewer → Done
 Más `director-generico` (el molde para armar uno de otra área) y `agentes/_template/`,
 el esqueleto vacío con los comentarios de qué va en cada archivo.
 
-### `skills/` — 12 skills
+### `skills/` — 22 skills
 
-Nueve andan solas:
+Doce son para trabajar con código y diez son de uso diario, para quien no programa.
+
+De las doce, nueve andan solas:
 
 | Skill | Cuándo dispara |
 |---|---|
@@ -97,6 +99,22 @@ Lo que hace que esa cola no se rompa son dos piezas que casi nadie implementa: u
 con lease** (claim → jitter → re-lectura, gana el claim más viejo) y un **reaper** que
 devuelve a la cola los leases huérfanos. Sin el reaper, una instancia que muere justo
 después de reclamar deja esa tarea invisible para todos los agentes, para siempre.
+
+Las otras diez son **de uso diario, para quien no programa**: son sólo texto, no corren
+código y no hay nada que configurar.
+
+| Skill | Cuándo dispara |
+|---|---|
+| `calibrar` | convertir una corrección tuya en una regla escrita en la skill que corresponde |
+| `wildcards` | sumar a cada tanda de opciones algunas que no siguen el patrón de siempre, marcadas |
+| `la-voz-de-tu-empresa` | enseñarle cómo escribe tu empresa, con una entrevista corta y tus textos reales |
+| `que-no-suene-a-ia` | sacarle a un texto en español las señas de texto hecho por IA, o sólo marcarlas |
+| `responde-corto` | que conteste corto y sin relleno, con los datos y los pasos exactos |
+| `entrevistame-antes` | que pregunte por rondas cortas antes de empezar un trabajo que no está claro |
+| `comprobar-antes-de-decir-listo` | que compruebe el trabajo antes de darlo por terminado y diga qué no comprobó |
+| `que-verificar-antes-de-actuar` | vas a pagar, firmar o publicar: qué verificar antes, y qué es dato y qué es inferencia |
+| `cuestionario-para-otro` | el dato lo tiene otra persona: un cuestionario corto listo para mandarle |
+| `pasar-la-charla` | resumir una charla larga para seguirla en un chat nuevo o pasársela a otra persona |
 
 ### `prompts/` — 114 prompts
 
