@@ -6,7 +6,7 @@ content_id: "lead-magnets-agents-pack"
 locale: "es"
 
 # SEO & Display
-title: "Agents Pack: 8 Agentes, 22 Skills y 114 Prompts"
+title: "Agents Pack: 8 Agentes, 23 Skills y 114 Prompts"
 description: "Agentes especialistas, skills y una librería de prompts en markdown plano. Andan en Claude Code, Codex, Cursor, OpenClaw o el harness que uses."
 
 # Category and taxonomy
@@ -41,7 +41,7 @@ files:
   - path: pack/agentes/portable/
     description: Los mismos 8 en formato agents.md, más el pipeline de 3 y el template
   - path: pack/skills/
-    description: 22 skills, 12 para trabajar con código (el editor de video, Claude + Blender y la cola de tareas sobre Linear con su SETUP) y 10 de uso diario para quien no programa
+    description: 23 skills, 12 para trabajar con código (el editor de video, Claude + Blender y la cola de tareas sobre Linear con su SETUP) y 11 de uso diario para quien no programa
   - path: pack/prompts/
     description: 114 prompts por dominio, más el método para escribir los tuyos
   - path: pack/README.md
@@ -54,7 +54,7 @@ files:
 
 - **8 agentes especialistas** — en formato Claude Code y en formato portable (*agents.md*), que leen Codex, Cursor, OpenClaw y otros 30 clientes
 - **Un pipeline de 3 agentes** con cola propia: planner, dev y reviewer
-- **22 skills**: doce para trabajar con código (nueve andan solas y tres arman una cola de tareas compartida sobre Linear) y diez de uso diario, para quien no programa
+- **23 skills**: doce para trabajar con código (nueve andan solas y tres arman una cola de tareas compartida sobre Linear) y once de uso diario, para quien no programa
 - **114 prompts** organizados por dominio, con el método para escribir los tuyos
 - **Un template vacío** para armar tu propio agente desde cero
 - **La skill de Claude + Blender**: renders de producto, física, logo 3D y tracking sobre video real
@@ -88,9 +88,9 @@ idea → @planner → Todo → @dev → In Review → @reviewer → Done
 | `dev` | Ejecuta, deja evidencia verificable y aprende el codebase sesión a sesión |
 | `reviewer` | Verifica de verdad: aprueba, o rebota con el motivo concreto |
 
-## Las 22 Skills
+## Las 23 Skills
 
-Doce son para trabajar con código y diez son de uso diario, para quien no programa.
+Doce son para trabajar con código y once son de uso diario, para quien no programa.
 
 De las doce, nueve funcionan sin setup: `prompt-builder`, `onboarding-codebase`, `escribir-tests`, `preparar-pr`, `release`, `token-audit`, `motion-director`, `claude-blender` y `editor-de-video`.
 
@@ -98,7 +98,7 @@ Las otras tres arman una cola de tareas sobre Linear para que uno o varios agent
 
 Lo que hace que esa cola no se rompa son dos piezas que casi nadie implementa: un **lock con lease** y un **reaper** que devuelve a la cola los leases huérfanos. Sin el reaper, una instancia que muere justo después de reclamar una tarea la deja invisible para todos los agentes, para siempre.
 
-## Las 10 de Uso Diario, para Quien No Programa
+## Las 11 de Uso Diario, para Quien No Programa
 
 Son sólo texto: no corren código y no hay nada que configurar. Cambian cómo te responde el asistente y cómo trabaja con vos.
 
@@ -114,6 +114,7 @@ Son sólo texto: no corren código y no hay nada que configurar. Cambian cómo t
 | `que-verificar-antes-de-actuar` | Antes de pagar, firmar o publicar: qué verificar, y qué es dato y qué es inferencia |
 | `cuestionario-para-otro` | Cuando el dato lo tiene otra persona: un cuestionario corto listo para mandarle |
 | `pasar-la-charla` | Resume una charla larga para seguirla en un chat nuevo o pasársela a otra persona |
+| `revisar-skill-antes-de-instalar` | Revisa una skill hecha por otra persona antes de instalarla: qué trae, si se conecta a internet y qué instala |
 
 ## La Skill de Claude + Blender
 

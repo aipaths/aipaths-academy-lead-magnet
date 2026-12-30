@@ -6,7 +6,7 @@ content_id: "lead-magnets-agents-pack"
 locale: "en"
 
 # SEO & Display
-title: "Agents Pack: 8 Agents, 22 Skills and 114 Prompts"
+title: "Agents Pack: 8 Agents, 23 Skills and 114 Prompts"
 description: "Specialist agents, skills, and a prompt library in plain markdown. Works with Claude Code, Codex, Cursor, OpenClaw, or whatever harness you use. Nothing to install."
 
 # Category and taxonomy
@@ -42,7 +42,7 @@ files:
   - path: pack/agentes/portable/
     description: The same 8 in agents.md format, plus the 3-agent pipeline and the template
   - path: pack/skills/
-    description: 22 skills, 12 for working with code (including the Linear-backed task queue with its SETUP) and 10 everyday skills for people who do not code
+    description: 23 skills, 12 for working with code (including the Linear-backed task queue with its SETUP) and 11 everyday skills for people who do not code
   - path: pack/prompts/
     description: 114 prompts by domain, plus the method for writing your own
   - path: pack/README.md
@@ -55,7 +55,7 @@ files:
 
 - **8 specialist agents** — in Claude Code format and in portable *agents.md* format, which Codex, Cursor, OpenClaw and 30+ other clients read
 - **A 3-agent pipeline** with its own queue: planner, dev, and reviewer
-- **22 skills** — twelve for working with code (nine work on their own, three build a shared task queue on Linear) and ten everyday skills for people who do not code
+- **23 skills** — twelve for working with code (nine work on their own, three build a shared task queue on Linear) and eleven everyday skills for people who do not code
 - **114 prompts** organized by domain, plus the method for writing your own
 - **An empty template** for building your own agent from scratch
 
@@ -88,9 +88,9 @@ idea → @planner → Todo → @dev → In Review → @reviewer → Done
 | `dev` | Executes, leaves verifiable evidence, and learns the codebase session over session |
 | `reviewer` | Actually verifies: approves, or bounces it back with the concrete reason |
 
-## The 22 Skills
+## The 23 Skills
 
-Twelve are for working with code and ten are everyday skills for people who do not code.
+Twelve are for working with code and eleven are everyday skills for people who do not code.
 
 Of the twelve, nine work with no setup: `prompt-builder`, `onboarding-codebase`, `escribir-tests`, `preparar-pr`, `release`, `token-audit`, `motion-director`, `claude-blender`, and `editor-de-video`.
 
@@ -98,7 +98,7 @@ The other three build a task queue on Linear so one or several agents can work o
 
 What keeps that queue from breaking are two pieces almost nobody implements: a **lease-based lock** and a **reaper** that returns orphaned leases to the queue. Without the reaper, an instance that dies right after claiming a task leaves it invisible to every agent, forever.
 
-## The 10 Everyday Skills, for People Who Do Not Code
+## The 11 Everyday Skills, for People Who Do Not Code
 
 They are text only: they run no code and there is nothing to configure. They change how the assistant answers you and how it works with you.
 
@@ -114,6 +114,7 @@ They are text only: they run no code and there is nothing to configure. They cha
 | `que-verificar-antes-de-actuar` | Before you pay, sign or publish: what to verify, and what is fact versus inference |
 | `cuestionario-para-otro` | When someone else has the answer: a short questionnaire ready to send them |
 | `pasar-la-charla` | Sums up a long chat so you can continue it in a new one or hand it to someone else |
+| `revisar-skill-antes-de-instalar` | Reviews a skill made by someone else before you install it: what it contains, whether it goes online and what it installs |
 
 ## The 114 Prompts
 
