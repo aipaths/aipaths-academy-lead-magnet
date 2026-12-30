@@ -10,7 +10,7 @@ video: [aipaths.academy/es/videos](https://www.aipaths.academy/es/videos?descarg
 
 ```
 agentes/     8 especialistas + un pipeline de 3 + el template para armar el tuyo
-skills/      22 skills (12 para programar, 10 de uso diario) + una cola de tareas lista para montar
+skills/      23 skills (12 para programar, 11 de uso diario) + una cola de tareas lista para montar
 prompts/     114 prompts por dominio + el método para escribir los tuyos
 ```
 
@@ -65,9 +65,9 @@ idea → @planner → Todo → @dev → In Review → @reviewer → Done
 Más `director-generico` (el molde para armar uno de otra área) y `agentes/_template/`,
 el esqueleto vacío con los comentarios de qué va en cada archivo.
 
-### `skills/` — 22 skills
+### `skills/` — 23 skills
 
-Doce son para trabajar con código y diez son de uso diario, para quien no programa.
+Doce son para trabajar con código y once son de uso diario, para quien no programa.
 
 De las doce, nueve andan solas:
 
@@ -100,7 +100,7 @@ con lease** (claim → jitter → re-lectura, gana el claim más viejo) y un **r
 devuelve a la cola los leases huérfanos. Sin el reaper, una instancia que muere justo
 después de reclamar deja esa tarea invisible para todos los agentes, para siempre.
 
-Las otras diez son **de uso diario, para quien no programa**: son sólo texto, no corren
+Las otras once son **de uso diario, para quien no programa**: son sólo texto, no corren
 código y no hay nada que configurar.
 
 | Skill | Cuándo dispara |
@@ -115,6 +115,7 @@ código y no hay nada que configurar.
 | `que-verificar-antes-de-actuar` | vas a pagar, firmar o publicar: qué verificar antes, y qué es dato y qué es inferencia |
 | `cuestionario-para-otro` | el dato lo tiene otra persona: un cuestionario corto listo para mandarle |
 | `pasar-la-charla` | resumir una charla larga para seguirla en un chat nuevo o pasársela a otra persona |
+| `revisar-skill-antes-de-instalar` | revisar una skill hecha por otra persona antes de instalarla: qué trae, si se conecta a internet y qué instala |
 
 ### `prompts/` — 114 prompts
 
