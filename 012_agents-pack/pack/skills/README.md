@@ -1,6 +1,6 @@
 # Skills
 
-Doce skills portables. Cada una es una carpeta con un `SKILL.md` y, si hace falta,
+Veintidós skills portables. Cada una es una carpeta con un `SKILL.md` y, si hace falta,
 una carpeta `references/`.
 
 ## Instalar
@@ -17,7 +17,10 @@ ln -s "$PWD/release" ~/.agents/skills/release
 
 Symlink mejor que copia: editás una vez y todos los harnesses ven el mismo archivo.
 
-## Las doce
+## Las veintidós
+
+Doce son para trabajar con código: nueve sueltas y tres que arman una cola de tareas. Las
+otras diez son de uso diario, para quien no programa.
 
 ### Sueltas — andan solas, sin configurar nada
 
@@ -58,6 +61,29 @@ instalación y sus trampas en macOS están en `claude-blender/references/setup.m
 **Estas tres necesitan setup antes de servir**: una cuenta de Linear con 9 estados de
 workflow y el MCP conectado. Todo está en `_cola-linear/SETUP.md`, y el script
 `_cola-linear/setup-states.mjs` crea los estados que falten en un comando.
+
+### De uso diario — para quien no programa, sin código
+
+Diez skills de sólo texto. No corren código ni piden setup: cambian cómo te responde el
+asistente y cómo trabaja con vos.
+
+| Skill | Cuándo dispara |
+|---|---|
+| `calibrar` | "no me gusta así", "ya te lo dije", "anotalo para después" |
+| `wildcards` | "dame opciones", "tirame títulos", "proponé nombres" |
+| `la-voz-de-tu-empresa` | "aprendé mi voz", "escribilo como nosotros", "actualizá mi voz" |
+| `que-no-suene-a-ia` | "que no suene a IA", "sacale lo de ChatGPT", "esto suena a robot" |
+| `responde-corto` | "respondé corto", "sin vueltas", "modo mínimo" |
+| `entrevistame-antes` | "entrevistame antes", "haceme preguntas antes de empezar", "ayudame a pensar esto" |
+| `comprobar-antes-de-decir-listo` | "¿seguro que quedó?", "revisalo antes de entregar", "no me digas listo sin chequear" |
+| `que-verificar-antes-de-actuar` | "¿qué debería verificar antes?", "voy a firmar esto", "estoy por transferir" |
+| `cuestionario-para-otro` | "armame las preguntas para mi contador", "¿qué le tengo que preguntar al cliente?" |
+| `pasar-la-charla` | "pasá esto a un chat nuevo", "armá el traspaso", "resumime la charla para seguir después" |
+
+`la-voz-de-tu-empresa` trae `plantilla-voz.md`: ahí queda guardado el perfil de voz, y la
+skill lo lee antes de redactar.
+
+`calibrar` escribe las correcciones en la skill que corresponde, sea de este pack o tuya.
 
 ## La cola de tareas, en corto
 

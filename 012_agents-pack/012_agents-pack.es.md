@@ -6,7 +6,7 @@ content_id: "lead-magnets-agents-pack"
 locale: "es"
 
 # SEO & Display
-title: "Agents Pack: 8 Agentes, 12 Skills y 114 Prompts"
+title: "Agents Pack: 8 Agentes, 22 Skills y 114 Prompts"
 description: "Agentes especialistas, skills y una librería de prompts en markdown plano. Andan en Claude Code, Codex, Cursor, OpenClaw o el harness que uses."
 
 # Category and taxonomy
@@ -20,13 +20,13 @@ tags:
 
 # Metadata
 difficulty: "intermediate"
-version: "2.0.0"
+version: "2.1.0"
 published: true
 coverImage: "/images/resources/012_agents-pack/thumb.png"
 order: 12
-lastUpdated: "2026-12-22"
+lastUpdated: "2026-12-30"
 author: "AIPaths Academy"
-downloadSize: "248 KB"
+downloadSize: "276 KB"
 estimatedSetupTime: "5 minutos"
 
 # Prerequisites
@@ -41,7 +41,7 @@ files:
   - path: pack/agentes/portable/
     description: Los mismos 8 en formato agents.md, más el pipeline de 3 y el template
   - path: pack/skills/
-    description: 12 skills, incluidas el editor de video, Claude + Blender y la cola de tareas sobre Linear con su SETUP
+    description: 22 skills, 12 para trabajar con código (el editor de video, Claude + Blender y la cola de tareas sobre Linear con su SETUP) y 10 de uso diario para quien no programa
   - path: pack/prompts/
     description: 114 prompts por dominio, más el método para escribir los tuyos
   - path: pack/README.md
@@ -54,7 +54,7 @@ files:
 
 - **8 agentes especialistas** — en formato Claude Code y en formato portable (*agents.md*), que leen Codex, Cursor, OpenClaw y otros 30 clientes
 - **Un pipeline de 3 agentes** con cola propia: planner, dev y reviewer
-- **12 skills**: nueve andan solas y tres arman una cola de tareas compartida sobre Linear
+- **22 skills**: doce para trabajar con código (nueve andan solas y tres arman una cola de tareas compartida sobre Linear) y diez de uso diario, para quien no programa
 - **114 prompts** organizados por dominio, con el método para escribir los tuyos
 - **Un template vacío** para armar tu propio agente desde cero
 - **La skill de Claude + Blender**: renders de producto, física, logo 3D y tracking sobre video real
@@ -88,13 +88,32 @@ idea → @planner → Todo → @dev → In Review → @reviewer → Done
 | `dev` | Ejecuta, deja evidencia verificable y aprende el codebase sesión a sesión |
 | `reviewer` | Verifica de verdad: aprueba, o rebota con el motivo concreto |
 
-## Las 12 Skills
+## Las 22 Skills
 
-Nueve funcionan sin setup: `prompt-builder`, `onboarding-codebase`, `escribir-tests`, `preparar-pr`, `release`, `token-audit`, `motion-director`, `claude-blender` y `editor-de-video`.
+Doce son para trabajar con código y diez son de uso diario, para quien no programa.
+
+De las doce, nueve funcionan sin setup: `prompt-builder`, `onboarding-codebase`, `escribir-tests`, `preparar-pr`, `release`, `token-audit`, `motion-director`, `claude-blender` y `editor-de-video`.
 
 Las otras tres arman una cola de tareas sobre Linear para que uno o varios agentes trabajen de una cola compartida sin pisarse: `task-intake`, `task-runner` y `task-review`. Necesitan cuenta de Linear y el MCP configurado; el paso a paso está en `skills/_cola-linear/SETUP.md`, con un script que crea los estados en un comando.
 
 Lo que hace que esa cola no se rompa son dos piezas que casi nadie implementa: un **lock con lease** y un **reaper** que devuelve a la cola los leases huérfanos. Sin el reaper, una instancia que muere justo después de reclamar una tarea la deja invisible para todos los agentes, para siempre.
+
+## Las 10 de Uso Diario, para Quien No Programa
+
+Son sólo texto: no corren código y no hay nada que configurar. Cambian cómo te responde el asistente y cómo trabaja con vos.
+
+| Skill | Cuándo sirve |
+|---|---|
+| `calibrar` | Convierte una corrección tuya en una regla escrita en la skill que corresponde |
+| `wildcards` | Suma a cada tanda de opciones algunas que no siguen el patrón de siempre, marcadas |
+| `la-voz-de-tu-empresa` | Aprende cómo escribe tu empresa, con una entrevista corta y tus textos reales |
+| `que-no-suene-a-ia` | Le saca a un texto en español las señas de texto hecho por IA, o sólo las marca |
+| `responde-corto` | Contesta corto y sin relleno, con los datos y los pasos exactos |
+| `entrevistame-antes` | Pregunta por rondas cortas antes de empezar un trabajo que no está claro |
+| `comprobar-antes-de-decir-listo` | Comprueba el trabajo antes de darlo por terminado y dice qué no comprobó |
+| `que-verificar-antes-de-actuar` | Antes de pagar, firmar o publicar: qué verificar, y qué es dato y qué es inferencia |
+| `cuestionario-para-otro` | Cuando el dato lo tiene otra persona: un cuestionario corto listo para mandarle |
+| `pasar-la-charla` | Resume una charla larga para seguirla en un chat nuevo o pasársela a otra persona |
 
 ## La Skill de Claude + Blender
 
