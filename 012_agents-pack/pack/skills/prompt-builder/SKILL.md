@@ -8,6 +8,12 @@ description: "Escribir, mejorar o buscar un prompt listo por dominio (dev, negoc
 La librería vive en la carpeta **`prompts/`** de este pack, organizada por dominio. Son
 114 prompts en 11 archivos, más el método y un wizard.
 
+> **Dónde está la librería.** `prompts/` no viene adentro de esta skill: está en la raíz del
+> pack, al lado de `skills/`. Si instalaste sólo esta carpeta (o subiste sólo este archivo a
+> la aplicación de Claude), copiá `prompts/` adentro de la carpeta de la skill, o decile a
+> tu asistente en qué ruta quedó. Si no la encontrás, decilo y usá sólo el Camino 2 con lo
+> que sabés: no inventes un prompt «de la librería» ni cites un archivo que no leíste.
+
 Dos caminos. Elegí **uno**: no cargues los dos.
 
 - **Ya existe un prompt para esto** → buscalo en la tabla de abajo y adaptalo.

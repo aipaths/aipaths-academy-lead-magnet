@@ -36,7 +36,7 @@ otras once son de uso diario, para quien no programa.
 | `claude-blender` | "render 3D", "pasá mi logo a 3D", "que se rompa", "tracking", "Blender" |
 | `editor-de-video` | "editá este video", "sumale títulos y efectos", "mezclá el audio" |
 
-`prompt-builder` usa la carpeta `prompts/` de este pack como librería.
+`prompt-builder` usa la carpeta `prompts/` de este pack como librería. Esa carpeta está en la raíz del pack, no adentro de la skill: si instalás `prompt-builder` sola, copiá `prompts/` adentro de su carpeta.
 
 `motion-director` dirige; el motor (HyperFrames u otro de código a video) hace el render
 con sus propias skills. El paso a paso completo y un proyecto de ejemplo están en el kit de
