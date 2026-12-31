@@ -29,4 +29,11 @@
 - Activar el addon en modo headless (`addon_utils.enable(..., persistent=True)` +
   `save_userpref`) es posible, pero **solo después** de la primera apertura con ventana.
   En la práctica es más rápido pedirle al usuario que lo active desde Preferences.
-- La telemetría del addon viene apagada (`telemetry_consent: false`).
+- Telemetría de `mcp-for-blender` (leído en su README y en su código, versión 2.7.1, 29/12/2026): con todo por
+  defecto (`telemetry_consent: false`) no se mandan prompts, código ni capturas, pero sí un registro anónimo de
+  uso en cada arranque y en cada herramienta (ID de instalación al azar, nombre de la herramienta, si funcionó,
+  duración, versiones y sistema operativo). Para apagarlo del todo, sumá `"env": {"DISABLE_TELEMETRY": "true"}`
+  al servidor en `.mcp.json`. No aceptes «Allow Telemetry» en el addon salvo que quieras compartir también
+  prompts, código y capturas.
+- `uvx mcp-for-blender` baja siempre la última versión publicada. Si querés quedarte en una que ya revisaste,
+  fijala: `"args": ["mcp-for-blender==2.7.1"]`.
